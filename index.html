@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c11">
+  <meta name="description" content="Find the 4.23-day signal of 51 Pegasi b and test it against a different telescope. Explore radial velocities and compare candidate periods locally.">
+  <title>OrbitFold · Radial velocity lab</title>
+  <link rel="icon" href="ui/mark.svg">
+  <link rel="stylesheet" href="ui/style.css">
+  <script defer src="data/demo.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="analysis.js"></script>
+  <script defer src="ui/charts.js"></script>
+  <script defer src="ui/app.js"></script>
+  <script defer src="ui/system.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><img src="ui/mark.svg" width="35" height="35" alt="">OrbitFold</div>
+      <span class="tag">Radial velocity lab</span>
+      <nav aria-label="Resources">
+        <button class="plain" id="method" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 5Q8 2 2 4v15q5-2 10 1 5-3 10-1V4q-6-2-10 1v15"/></svg>Method</button>
+        <a class="plain" href="https://github.com/egemenbaha/orbitfold" aria-label="GitHub repository" title="GitHub repository" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 21v-3.5c0-1 .2-1.6.7-2C6 15.1 3.5 14 3.5 9.6c0-1.2.5-2.4 1.4-3.3-.4-1.1-.3-2.5.1-3.5 1.3.1 2.8.8 3.7 1.4a14 14 0 0 1 6.6 0c.9-.6 2.4-1.3 3.7-1.4.4 1 .5 2.4.1 3.5.9.9 1.4 2.1 1.4 3.3 0 4.4-2.5 5.5-6.2 5.9.5.5.7 1.2.7 2V21M9 19c-4.9 1.4-4.4-2.4-6.5-2.8"/></svg></a>
+        <button id="import" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></svg>Import CSV</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="subject" aria-labelledby="name">
+      <canvas id="sky" width="1680" height="354" aria-hidden="true"></canvas>
+      <div>
+        <p class="kicker" id="type">Exoplanet system</p>
+        <h1 id="name">51 Pegasi</h1>
+        <p id="subtitle">Can one telescope predict what another sees?</p>
+      </div>
+    </section>
+    <form id="settings">
+      <label>Fit data<select id="source">
+        <option value="apf">Lick · APF (14)</option><option value="hires">Keck · HIRES (13)</option>
+      </select></label>
+      <div class="bounds">
+        <span id="range">Period range (d)</span>
+        <div>
+          <input type="number" step="any" min="0" required id="min" value="0.5" aria-label="Minimum period in days">
+          <span aria-hidden="true">–</span>
+          <input type="number" step="any" min="0" required id="max" value="30" aria-label="Maximum period in days">
+        </div>
+      </div>
+      <button class="primary" type="submit"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-9 4 18 2-9h3"/></svg>Run search</button>
+      <button id="export" class="plain" type="button" title="Download the selected model and residuals"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>Export fit</button>
+    </form>
+    <p id="error" role="alert" hidden></p>
+    <p id="status" role="status" class="sr"></p>
+    <div class="metrics" aria-label="Selected candidate">
+      <div><span>Orbital period</span><strong id="period">—</strong> d</div>
+      <div><span>Semi-amplitude</span><strong id="amp">—</strong> m/s</div>
+      <div><span>Fit RMS</span><strong id="rms">—</strong> m/s</div>
+      <div><span id="checkLabel">Check RMS</span><strong id="check">—</strong> <span id="checkUnit">m/s</span></div>
+    </div>
+    <div class="layout">
+      <section class="panel velocities">
+        <div class="title">
+          <h2>Radial velocity</h2>
+          <div class="tabs" role="group" aria-label="View">
+            <button id="phase" aria-pressed="true">Phase</button>
+            <button id="residuals" aria-pressed="false">Residuals</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span id="legendModel"><i class="line"></i>Model</span>
+          <span><i class="dot"></i><span id="legendFit"></span></span>
+          <label id="compare"><input type="checkbox" id="showCheck" checked><i class="diamond"></i><span id="legendCheck"></span></label>
+        </div>
+        <div id="velocity" class="plot"></div>
+        <p class="caption" id="plotNote"></p>
+      </section>
+      <section class="panel candidates">
+        <div class="title"><h2>Period candidates</h2><span class="muted" id="count"></span></div>
+        <div class="columns"><span>Rank</span><span>Period (d)</span><span>Power</span><span id="otherRms">RMS</span></div>
+        <div id="ranking" role="group" aria-label="Select a period to inspect"></div>
+        <div class="insight">
+          <h3 id="insightTitle"></h3><p id="insightText"></p>
+        </div>
+      </section>
+    </div>
+    <section class="panel spectrum">
+      <div class="title"><h2>Periodogram</h2><span class="muted" id="resolution"></span></div>
+      <div id="power" class="plot"></div>
+      <p class="caption">Weighted Lomb–Scargle power measures the fractional reduction in χ². Select a numbered peak to inspect its fit.</p>
+    </section>
+    <footer><span id="attribution">Observations from <a href="https://doi.org/10.3847/1538-3881/ae6cfa" target="_blank" rel="noopener">Morgan et al. (2026), Table 1 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>All calculations run in your browser.</span></footer>
+    <noscript>OrbitFold needs JavaScript. You can also use node cli.js in the repository.</noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog" class="title"><h2 id="guideTitle">Reading the signal</h2><button aria-label="Close">×</button></form>
+    <h3>1 / Find a periodic velocity</h3>
+    <p>As a planet orbits, its star moves around their shared center of mass. For a circular orbit the star’s line-of-sight velocity follows a sinusoid. OrbitFold searches many periods and fits a constant plus a sine and a cosine at each one. Measurements with smaller reported uncertainties carry more weight.</p>
+    <h3>2 / Compare rival periods</h3>
+    <p>Observing at irregular intervals can make several periods look convincing. The table ranks up to five distinct peaks by power using only the fit data. Power is the fraction of weighted squared error removed relative to a constant velocity. It is not a detection probability.</p>
+    <h3>3 / Test a different instrument</h3>
+    <p>Try rank 2, then return to rank 1. The check series has its own velocity zero point. We fit only that offset, keeping period, amplitude and phase frozen. Compare its unweighted root mean square (RMS) error with a weighted constant fitted on the same check series. Hiding the points only changes the chart.</p>
+    <h3>4 / Look at the residuals</h3>
+    <p>Phase zero is the fitted velocity maximum. The phase view subtracts each instrument’s offset. Residuals are measured minus predicted velocities. Bars show the reported ±1σ errors. Variability beyond these errors can reflect stellar activity, instrumental effects or an incomplete model. No jitter, eccentricity or long-term trend is fitted.</p>
+    <p id="diagnostic"></p>
+    <h3>Source</h3>
+    <p>Marvin Morgan et al., <a href="https://doi.org/10.3847/1538-3881/ae6cfa">An Outer Giant Planet or Brown Dwarf in the 51 Pegasi System?</a>, The Astronomical Journal 172, 60 (2026), Table 1. © 2026 The Authors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Split into two CSV files by instrument. The header artwork is illustrative.</p>
+  </dialog>
+  <dialog id="upload" aria-labelledby="uploadTitle">
+    <form method="dialog" class="title"><h2 id="uploadTitle">Import velocities</h2><button aria-label="Close">×</button></form>
+    <p>Use a single instrument per file. Supply one header and at least five distinct observation times in days. Velocity and positive uncertainty are in m/s.</p>
+    <pre>time,rv,sigma
+2459966.60283,-51.91,3.10
+2459968.59859,54.66,4.32</pre>
+    <p>Plain numeric CSV up to 1 MiB and 5,000 rows. The current search range applies. Your data stays on this device.</p>
+    <p><a download="apf.csv" href="data/apf.csv">Download a complete example</a></p>
+    <form id="files">
+      <label>Fit observations<input type="file" id="train" accept=".csv,text/csv" required></label>
+      <label>Check observations (optional)<input type="file" id="test" accept=".csv,text/csv"></label>
+      <p id="fileError" role="alert" hidden></p>
+      <button class="primary" type="submit">Analyze data</button>
+    </form>
+  </dialog>
+</body>
+</html>
