@@ -67,8 +67,9 @@
     sky.height = h * 2;
     ctx.scale(2,2);
     seed = 37;
-    const x = w * (w < 600 ? .764 : .68), y = h*.485;
-    const s = h/177;
+    const compact = w <= 530;
+    const x = w * (compact ? .79 : w < 600 ? .75 : .68), y = h*.485;
+    const s = Math.min(h/177, w/435);
     for (let i=0; i<620; i++) {
       const px = random()*w, py = random()*h, r = .15 + random()**6 * .9;
       ctx.fillStyle = 'rgba(230,235,255,' + (.18 + .62*random()) + ')';
@@ -88,7 +89,7 @@
     glow(0,0,144,[[0,'#ffc06e'],[.29,'#ff8b38b3'],[.6,'#ff63242b'],[1,'#ff622300']]);
     ctx.drawImage(surface,-75,-75,150,150);
     // A companion on the foreground arc, with a bright limb toward the star.
-    const theta = w < 600 ? .63 : 2.45;
+    const theta = compact ? 2.04 : 2.45;
     const dx = 152*Math.cos(theta), dy = 32*Math.sin(theta);
     ctx.rotate(-.22);
     ctx.translate(dx,dy);

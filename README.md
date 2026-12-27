@@ -2,7 +2,7 @@
 
 **Can one telescope predict what another sees?** OrbitFold takes 14 radial velocities of 51 Pegasi from Lick Observatory, searches for an orbital period, then checks the result against 13 measurements from Keck.
 
-[**Open the interactive lab →**](https://egemenbaha.github.io/orbitfold/) · [Observations](data/) · [Numerical verification](verification/check.py)
+[**Open the interactive lab →**](https://egemenbaha.github.io/orbitfold/) · [Observations](data/) · [Numerical verification](verification/check.py) · [Test runs](https://github.com/egemenbaha/orbitfold/actions/workflows/verify.yml)
 
 ![Two phase folds of 51 Pegasi. The 4.23056-day signal predicts the Keck velocities far better than the 0.80689-day alternative.](docs/comparison.svg)
 

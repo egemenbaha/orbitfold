@@ -127,9 +127,9 @@ dialog .title button { padding:0 10px; min-height:32px; font-size:20px }
   .wrap {width:92%} .nav{height:60px} nav{gap:14px} nav #method svg{display:none}
   .brand {font-size:19px;gap:6px}.brand img {width:30px}
   nav button,nav .plain {font-size:13px} nav #import{min-height:34px;padding:0 10px}
-  .subject {height:158px} .subject>div{max-width:69%} h1{font-size:38px}
-  .kicker{font-size:10px; letter-spacing:1.35px} #subtitle{font-size:13px}
-  #sky {width:530px;right:-3%;mask-image:linear-gradient(to right,transparent 55%,#000 72%,#000 89%,transparent)}
+  .subject {height:158px} .subject>div{max-width:54%} h1{font-size:38px}
+  .kicker{font-size:10px; letter-spacing:1.35px} #subtitle{font-size:13px;text-wrap:balance}
+  #sky {width:min(530px,100%);right:0;mask-image:linear-gradient(to right,transparent 38%,#000 65%,#000 90%,transparent)}
   #settings {display:grid; grid-template-columns:1fr 1fr; padding:13px;gap:13px 10px}
   #settings select,#settings .bounds>div,#settings input{width:100%;min-width:0}
   #settings select{padding:0 7px} #settings label,.bounds{min-width:0; font-size:12px}
@@ -145,6 +145,16 @@ dialog .title button { padding:0 10px; min-height:32px; font-size:20px }
 }
 @media(max-width:400px) {
   nav a.plain{display:none} .title{gap:5px} h2{font-size:16px}
+  .metrics strong{font-size:22px}
   .tabs button{font-size:11px;padding:0 6px}
   .candidate{font-size:12px} .columns{font-size:10.5px}
+}
+@media(max-width:350px) {
+  h1{font-size:33px} .kicker{font-size:9px;letter-spacing:1px}
+  .brand {font-size:17px} .brand img{width:26px} nav{gap:10px}
+  nav #import{padding:0 7px} #settings .primary{padding:0 8px}
+  .metrics>div{padding-left:12px}.panel{padding:12px}
+  .tabs button{padding:0 5px} .legend{gap:10px}
+  .candidate{font-size:11.5px} .columns,.candidate{padding:0 3px}
+  .plot text{font-size:9.5px}
 }

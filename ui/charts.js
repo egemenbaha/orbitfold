@@ -52,8 +52,9 @@ window.OrbitCharts = (() => {
       return line(left, y(v), right, y(v), t === .5 ? '#485566' : undefined) +
         text(left - 9, y(v) + 4, compact(v), 'end');
     });
-    svg += ticks(w < 470 ? 4 : 8, t => line(x(t), top, x(t), bottom) +
-      text(x(t), bottom + 19, residuals ? compact(t * span) : Number(t.toFixed(3))));
+    const divisions = residuals && w < 315 ? 2 : w < 470 ? 4 : 8;
+    svg += ticks(divisions, t => line(x(t), top, x(t), bottom) +
+      text(x(t), bottom + 19, residuals ? Number((t * span).toPrecision(w < 470 ? 4 : 5)) : Number(t.toFixed(3))));
     svg += text((left + right) / 2, h - 3,
       residuals ? 'Days since first visible observation' : 'Orbital phase', 'middle', 'axis');
     svg += `<g transform="translate(12,${(top + bottom) / 2}) rotate(-90)">${text(0,0,ylabel,'middle','axis')}</g>`;
