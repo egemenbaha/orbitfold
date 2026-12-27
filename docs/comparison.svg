@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="452" viewBox="0 0 1100 452" role="img" aria-labelledby="title description">
+<title id="title">51 Pegasi: testing the two strongest APF periods with HIRES</title>
+<desc id="description">Phase-folded velocities after subtracting instrument offsets. The 4.23056 day fit gives a HIRES RMS of 3.98 m/s, versus 37.09 m/s for the 0.80689 day runner-up. The HIRES data determine only their own zero point.</desc>
+<rect width="1100" height="452" fill="#0c1016"/>
+<g font-family="system-ui,Arial,sans-serif">
+<text x="31" y="44" font-size="28" font-weight="650" fill="#f6f3eb" text-anchor="start">51 Pegasi</text>
+<path d="M190 22L190 48" stroke="#3e4c5c" stroke-width="1"/>
+<text x="211" y="43" font-size="21" font-weight="400" fill="#f6f3eb" text-anchor="start">Which period predicts HIRES?</text>
+<circle cx="654" cy="36" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<text x="668" y="42" font-size="17" font-weight="400" fill="#f6f3eb" text-anchor="start">APF (14)</text>
+<path d="M785 29.5l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M785 29.5l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<text x="802" y="42" font-size="17" font-weight="400" fill="#f6f3eb" text-anchor="start">HIRES (13)</text>
+<path d="M927 36L956 36" stroke="#ff9951" stroke-width="3.5"/>
+<text x="966" y="42" font-size="17" font-weight="400" fill="#f6f3eb" text-anchor="start">APF model</text>
+<path d="M31 69L1069 69" stroke="#3e4c5c" stroke-width="1"/>
+<g transform="translate(24 240) rotate(-90)">
+<text x="0" y="0" font-size="16" font-weight="400" fill="#a7b3c2" text-anchor="middle">Relative RV (m/s)</text>
+</g>
+<text x="82" y="109" font-size="24" font-weight="650" fill="#f6f3eb" text-anchor="start">4.23056 d</text>
+<text x="220" y="108" font-size="16" font-weight="400" fill="#a7b3c2" text-anchor="start">Best fit</text>
+<text x="409" y="108" font-size="15" font-weight="500" fill="#a7b3c2" text-anchor="end">HIRES RMS</text>
+<text x="524" y="109" font-size="20" font-weight="650" fill="#72d9ed" text-anchor="end">3.98 m/s</text>
+<path d="M82 130L82 350" stroke="#28333f" stroke-width="1"/>
+<text x="82" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">0</text>
+<path d="M192.5 130L192.5 350" stroke="#28333f" stroke-width="1"/>
+<text x="192.5" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">0.25</text>
+<path d="M303 130L303 350" stroke="#28333f" stroke-width="1"/>
+<text x="303" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">0.5</text>
+<path d="M413.5 130L413.5 350" stroke="#28333f" stroke-width="1"/>
+<text x="413.5" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">0.75</text>
+<path d="M524 130L524 350" stroke="#28333f" stroke-width="1"/>
+<text x="524" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">1</text>
+<path d="M82 328L524 328" stroke="#28333f" stroke-width="1"/>
+<text x="69" y="333" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">−60</text>
+<path d="M82 284L524 284" stroke="#28333f" stroke-width="1"/>
+<text x="69" y="289" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">−30</text>
+<path d="M82 240L524 240" stroke="#3e4c5c" stroke-width="1"/>
+<text x="69" y="245" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">0</text>
+<path d="M82 196L524 196" stroke="#28333f" stroke-width="1"/>
+<text x="69" y="201" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">30</text>
+<path d="M82 152L524 152" stroke="#28333f" stroke-width="1"/>
+<text x="69" y="157" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">60</text>
+<text x="303" y="397" font-size="16" font-weight="400" fill="#a7b3c2" text-anchor="middle">Orbital phase</text>
+<path d="M82 159.17L84.76 159.23L87.53 159.42L90.29 159.73L93.05 160.16L95.81 160.72L98.58 161.4L101.34 162.2L104.1 163.12L106.86 164.16L109.63 165.32L112.39 166.59L115.15 167.98L117.91 169.47L120.67 171.08L123.44 172.79L126.2 174.61L128.96 176.52L131.72 178.53L134.49 180.64L137.25 182.84L140.01 185.13L142.78 187.5L145.54 189.96L148.3 192.49L151.06 195.09L153.82 197.77L156.59 200.5L159.35 203.3L162.11 206.16L164.88 209.07L167.64 212.02L170.4 215.02L173.16 218.06L175.93 221.13L178.69 224.23L181.45 227.36L184.21 230.5L186.97 233.66L189.74 236.83L192.5 240L195.26 243.17L198.03 246.34L200.79 249.5L203.55 252.64L206.31 255.77L209.07 258.87L211.84 261.94L214.6 264.98L217.36 267.98L220.13 270.93L222.89 273.84L225.65 276.7L228.41 279.5L231.18 282.23L233.94 284.91L236.7 287.51L239.46 290.04L242.22 292.5L244.99 294.87L247.75 297.16L250.51 299.36L253.28 301.47L256.04 303.48L258.8 305.39L261.56 307.21L264.32 308.92L267.09 310.53L269.85 312.02L272.61 313.41L275.38 314.68L278.14 315.84L280.9 316.88L283.66 317.8L286.43 318.6L289.19 319.28L291.95 319.84L294.71 320.27L297.48 320.58L300.24 320.77L303 320.83L305.76 320.77L308.52 320.58L311.29 320.27L314.05 319.84L316.81 319.28L319.57 318.6L322.34 317.8L325.1 316.88L327.86 315.84L330.63 314.68L333.39 313.41L336.15 312.02L338.91 310.53L341.68 308.92L344.44 307.21L347.2 305.39L349.96 303.48L352.73 301.47L355.49 299.36L358.25 297.16L361.01 294.87L363.77 292.5L366.54 290.04L369.3 287.51L372.06 284.91L374.82 282.23L377.59 279.5L380.35 276.7L383.11 273.84L385.88 270.93L388.64 267.98L391.4 264.98L394.16 261.94L396.93 258.87L399.69 255.77L402.45 252.64L405.21 249.5L407.98 246.34L410.74 243.17L413.5 240L416.26 236.83L419.02 233.66L421.79 230.5L424.55 227.36L427.31 224.23L430.07 221.13L432.84 218.06L435.6 215.02L438.36 212.02L441.13 209.07L443.89 206.16L446.65 203.3L449.41 200.5L452.18 197.77L454.94 195.09L457.7 192.49L460.46 189.96L463.23 187.5L465.99 185.13L468.75 182.84L471.51 180.64L474.27 178.53L477.04 176.52L479.8 174.61L482.56 172.79L485.32 171.08L488.09 169.47L490.85 167.98L493.61 166.59L496.38 165.32L499.14 164.16L501.9 163.12L504.66 162.2L507.43 161.4L510.19 160.72L512.95 160.16L515.71 159.73L518.48 159.42L521.24 159.23L524 159.17" fill="none" stroke="#ff9951" stroke-width="3.3" stroke-linecap="round"/>
+<circle cx="316.91" cy="318.29" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="83.42" cy="161.99" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="396.71" cy="257.31" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="477.64" cy="173.85" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="487.3" cy="169.51" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="354.36" cy="296.52" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="124.45" cy="171.32" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="335.13" cy="320.52" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="164.99" cy="202.19" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="379.17" cy="276.36" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="454.49" cy="196.91" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="147.5" cy="195.32" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="391.44" cy="267.51" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="142.79" cy="189.02" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<path d="M92.89 154.2l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M92.89 154.2l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M157.18 201.41l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M157.18 201.41l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M202.06 250.95l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M202.06 250.95l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M476.18 166.93l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M476.18 166.93l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M246.93 289.54l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M246.93 289.54l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M146.07 188.96l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M146.07 188.96l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M451.01 191.54l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M451.01 191.54l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M464.85 169.01l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M464.85 169.01l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M465.49 169.58l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M465.49 169.58l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M147.67 181.7l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M147.67 181.7l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M108.72 160.97l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M108.72 160.97l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M293.99 322.8l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M293.99 322.8l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M277.58 306.23l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M277.58 306.23l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<text x="620" y="109" font-size="24" font-weight="650" fill="#f6f3eb" text-anchor="start">0.80689 d</text>
+<text x="758" y="108" font-size="16" font-weight="400" fill="#a7b3c2" text-anchor="start">Runner-up</text>
+<text x="947" y="108" font-size="15" font-weight="500" fill="#a7b3c2" text-anchor="end">HIRES RMS</text>
+<text x="1062" y="109" font-size="20" font-weight="650" fill="#72d9ed" text-anchor="end">37.09 m/s</text>
+<path d="M620 130L620 350" stroke="#28333f" stroke-width="1"/>
+<text x="620" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">0</text>
+<path d="M730.5 130L730.5 350" stroke="#28333f" stroke-width="1"/>
+<text x="730.5" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">0.25</text>
+<path d="M841 130L841 350" stroke="#28333f" stroke-width="1"/>
+<text x="841" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">0.5</text>
+<path d="M951.5 130L951.5 350" stroke="#28333f" stroke-width="1"/>
+<text x="951.5" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">0.75</text>
+<path d="M1062 130L1062 350" stroke="#28333f" stroke-width="1"/>
+<text x="1062" y="373" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="middle">1</text>
+<path d="M620 328L1062 328" stroke="#28333f" stroke-width="1"/>
+<text x="607" y="333" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">−60</text>
+<path d="M620 284L1062 284" stroke="#28333f" stroke-width="1"/>
+<text x="607" y="289" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">−30</text>
+<path d="M620 240L1062 240" stroke="#3e4c5c" stroke-width="1"/>
+<text x="607" y="245" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">0</text>
+<path d="M620 196L1062 196" stroke="#28333f" stroke-width="1"/>
+<text x="607" y="201" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">30</text>
+<path d="M620 152L1062 152" stroke="#28333f" stroke-width="1"/>
+<text x="607" y="157" font-size="15" font-weight="400" fill="#a7b3c2" text-anchor="end">60</text>
+<text x="841" y="397" font-size="16" font-weight="400" fill="#a7b3c2" text-anchor="middle">Orbital phase</text>
+<path d="M620 167.62L622.76 167.68L625.52 167.85L628.29 168.12L631.05 168.51L633.81 169.01L636.58 169.62L639.34 170.34L642.1 171.17L644.86 172.1L647.63 173.13L650.39 174.27L653.15 175.51L655.91 176.85L658.67 178.29L661.44 179.82L664.2 181.45L666.96 183.16L669.73 184.96L672.49 186.85L675.25 188.82L678.01 190.87L680.77 193L683.54 195.19L686.3 197.46L689.06 199.79L691.83 202.18L694.59 204.64L697.35 207.14L700.11 209.7L702.88 212.3L705.64 214.95L708.4 217.63L711.16 220.35L713.92 223.1L716.69 225.88L719.45 228.68L722.21 231.49L724.98 234.32L727.74 237.16L730.5 240L733.26 242.84L736.02 245.68L738.79 248.51L741.55 251.32L744.31 254.12L747.08 256.9L749.84 259.65L752.6 262.37L755.36 265.05L758.13 267.7L760.89 270.3L763.65 272.86L766.41 275.36L769.17 277.82L771.94 280.21L774.7 282.54L777.46 284.81L780.23 287L782.99 289.13L785.75 291.18L788.51 293.15L791.27 295.04L794.04 296.84L796.8 298.55L799.56 300.18L802.33 301.71L805.09 303.15L807.85 304.49L810.61 305.73L813.38 306.87L816.14 307.9L818.9 308.83L821.66 309.66L824.42 310.38L827.19 310.99L829.95 311.49L832.71 311.88L835.48 312.15L838.24 312.32L841 312.38L843.76 312.32L846.52 312.15L849.29 311.88L852.05 311.49L854.81 310.99L857.58 310.38L860.34 309.66L863.1 308.83L865.86 307.9L868.63 306.87L871.39 305.73L874.15 304.49L876.91 303.15L879.67 301.71L882.44 300.18L885.2 298.55L887.96 296.84L890.73 295.04L893.49 293.15L896.25 291.18L899.01 289.13L901.77 287L904.54 284.81L907.3 282.54L910.06 280.21L912.83 277.82L915.59 275.36L918.35 272.86L921.11 270.3L923.88 267.7L926.64 265.05L929.4 262.37L932.16 259.65L934.92 256.9L937.69 254.12L940.45 251.32L943.21 248.51L945.98 245.68L948.74 242.84L951.5 240L954.26 237.16L957.02 234.32L959.79 231.49L962.55 228.68L965.31 225.88L968.08 223.1L970.84 220.35L973.6 217.63L976.36 214.95L979.13 212.3L981.89 209.7L984.65 207.14L987.41 204.64L990.17 202.18L992.94 199.79L995.7 197.46L998.46 195.19L1001.23 193L1003.99 190.87L1006.75 188.82L1009.51 186.85L1012.27 184.96L1015.04 183.16L1017.8 181.45L1020.56 179.82L1023.33 178.29L1026.09 176.85L1028.85 175.51L1031.61 174.27L1034.38 173.13L1037.14 172.1L1039.9 171.17L1042.66 170.34L1045.42 169.62L1048.19 169.01L1050.95 168.51L1053.71 168.12L1056.47 167.85L1059.24 167.68L1062 167.62" fill="none" stroke="#ff9951" stroke-width="3.3" stroke-linecap="round"/>
+<circle cx="885.04" cy="315.1" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="652.28" cy="158.8" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="968.87" cy="254.12" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="1058.58" cy="170.66" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="998.22" cy="166.32" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="850.63" cy="293.34" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="636.64" cy="168.13" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="857.24" cy="317.33" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="680.1" cy="199" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="906.69" cy="273.17" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="967.02" cy="193.72" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="671.15" cy="192.14" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="951.54" cy="264.32" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<circle cx="669.09" cy="185.83" r="4.8" fill="#f6f3eb" stroke="#0c1016" stroke-width="1.5"/>
+<path d="M962.98 163.42l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M962.98 163.42l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M1048.22 210.63l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M1048.22 210.63l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M1044.04 260.18l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M1044.04 260.18l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M986.12 176.15l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M986.12 176.15l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M722.65 298.76l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M722.65 298.76l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M623.54 198.18l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M623.54 198.18l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M884 200.76l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M884 200.76l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M956.54 178.23l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M956.54 178.23l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M959.93 178.81l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M959.93 178.81l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M711.09 190.92l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M711.09 190.92l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M689.83 170.2l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M689.83 170.2l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M884.61 332.03l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M884.61 332.03l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M877.76 315.46l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#0c1016" stroke-width="4" fill="none"/>
+<path d="M877.76 315.46l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" stroke="#72d9ed" stroke-width="2.4" fill="none"/>
+<path d="M31 412L1069 412" stroke="#3e4c5c" stroke-width="1"/>
+<text x="550" y="439" font-size="17" font-weight="400" fill="#f6f3eb" text-anchor="middle">Only the HIRES offset is refit. The 4.23 d model cuts HIRES RMS by 90% relative to a constant velocity.</text>
+</g>
+</svg>
