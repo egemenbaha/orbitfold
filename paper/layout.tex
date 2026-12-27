@@ -9,7 +9,7 @@
 \definecolor{ochre}{HTML}{B45016}
 \definecolor{teal}{HTML}{00736E}
 \hypersetup{colorlinks=true,urlcolor=blueink,linkcolor=blueink,citecolor=blueink,
-  pdftitle={\PaperTitle},pdfauthor={OrbitFold},pdfsubject={51 Pegasi b}}
+  pdftitle={\PaperTitle},pdfauthor={\ArticleAuthor},pdfsubject={51 Pegasi b}}
 \urlstyle{same}
 \newcommand{\laburl}{https://egemenbaha.github.io/orbitfold/}
 \newcommand{\repourl}{https://github.com/egemenbaha/orbitfold}
@@ -22,7 +22,8 @@
 \newcommand{\sol}[2]{\par\textbf{\color{blueink}#1}\enspace #2\par}
 \newcommand{\mytitle}[1]{%
   {\fontsize{23}{27}\selectfont\bfseries\color{ink}\PaperTitle\par}
-  \vspace{3pt}{\large\itshape\color{muted}#1\par}\vspace{9pt}}
+  \vspace{1pt}{\large\itshape\color{muted}#1\par}%
+  {\normalsize\color{ink}\ArticleAuthor\par}\vspace{4pt}}
 \newcommand{\checknote}[2]{\par\vfill\noindent{\color{rulegray}\rule{\linewidth}{0.5pt}}\par
   \vspace{2pt}\begingroup\small\textsf{\bfseries\color{blueink}#1}\enspace #2\par\endgroup}
 \newcommand{\nextpage}[1]{\clearpage\section{#1}}
