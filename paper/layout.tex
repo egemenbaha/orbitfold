@@ -1,0 +1,58 @@
+% Typography and references for OrbitFold.tex.
+\usepackage[a4paper,top=26mm,bottom=25mm,left=25mm,right=25mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,tikz,fancyhdr,titlesec,hyperref}
+\definecolor{blueink}{HTML}{07558E}
+\definecolor{ink}{HTML}{162E42}
+\definecolor{muted}{HTML}{415C70}
+\definecolor{rulegray}{HTML}{B8C9D3}
+\definecolor{gridgray}{HTML}{DCE5EB}
+\definecolor{ochre}{HTML}{B45016}
+\definecolor{teal}{HTML}{00736E}
+\hypersetup{colorlinks=true,urlcolor=blueink,linkcolor=blueink,citecolor=blueink,
+  pdftitle={\PaperTitle},pdfauthor={OrbitFold},pdfsubject={51 Pegasi b}}
+\urlstyle{same}
+\newcommand{\laburl}{https://egemenbaha.github.io/orbitfold/}
+\newcommand{\repourl}{https://github.com/egemenbaha/orbitfold}
+\newcommand{\ms}{\mathrm{m\,s^{-1}}}
+\newcommand{\dday}{\mathrm{d}}
+\newcommand{\rms}{\operatorname{RMS}}
+\newcommand{\chisq}{\chi^2}
+\newcommand{\figcap}[2]{\par\begingroup\small\color{muted}
+  \textsf{\textbf{Figure #1.}}\enspace #2\par\endgroup}
+\newcommand{\sol}[2]{\par\textbf{\color{blueink}#1}\enspace #2\par}
+\newcommand{\mytitle}[1]{%
+  {\fontsize{23}{27}\selectfont\bfseries\color{ink}\PaperTitle\par}
+  \vspace{3pt}{\large\itshape\color{muted}#1\par}\vspace{9pt}}
+\newcommand{\checknote}[2]{\par\vfill\noindent{\color{rulegray}\rule{\linewidth}{0.5pt}}\par
+  \vspace{2pt}\begingroup\small\textsf{\bfseries\color{blueink}#1}\enspace #2\par\endgroup}
+\newcommand{\nextpage}[1]{\clearpage\section{#1}}
+\newcommand{\subhead}[1]{\par\addvspace{10pt}{\large\bfseries\color{ink}#1\par}\nobreak\vspace{1pt}}
+\newcommand{\compacttable}[1]{\par\smallskip\begingroup\centering\renewcommand{\arraystretch}{1.2}#1\par\endgroup\smallskip}
+\newcommand{\biblioentry}[2]{\par\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{[#1]}#2\par}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{blueink}OrbitFold\quad\textnormal{\small\textsf{\color{muted}51 Pegasi b}}}
+\fancyhead[R]{\small\sffamily\color{muted}Observational astronomy}
+\fancyfoot[C]{\small\sffamily\href{\repourl}{github.com/egemenbaha/orbitfold}\hfill\color{muted}Teaching article\quad\textbf{\color{blueink}\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}}
+\titleformat{\section}{\color{blueink}\bfseries\fontsize{19}{23}\selectfont}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{11pt}{7pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\baselinestretch}{1.09}
+\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\input{plots.tex}
+\input{diagrams.tex}
+
+\newcommand{\referencesblock}{%
+  \begingroup\small\setlength{\parskip}{3pt}%
+  \biblioentry{1}{M. Morgan et al. (2026). \href{https://doi.org/10.3847/1538-3881/ae6cfa}{An Outer Giant Planet or Brown Dwarf in the 51 Pegasi System?} \textit{The Astronomical Journal} 172, 60. Tables 1--2. DOI \href{https://doi.org/10.3847/1538-3881/ae6cfa}{10.3847/1538-3881/ae6cfa}.}
+  \biblioentry{2}{NASA. \href{https://science.nasa.gov/asset/webb/doppler-shift-of-a-stars-spectrum/}{Doppler Shift of a Star’s Spectrum}.}
+  \biblioentry{3}{M. Zechmeister \& M. Kürster (2009). \href{https://doi.org/10.1051/0004-6361:200811296}{The generalised Lomb--Scargle periodogram}. \textit{Astronomy \& Astrophysics} 496, 577--584.}
+  \biblioentry{4}{J. T. VanderPlas (2018). \href{https://doi.org/10.3847/1538-4365/aab766}{Understanding the Lomb--Scargle Periodogram}. \textit{The Astrophysical Journal Supplement Series} 236, 16.}
+  \smallskip
+  Data © 2026 The Authors [1],
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+  We split Table 1 by instrument, converted the rows to CSV and recomputed all fits and data plots.
+  \par\endgroup}

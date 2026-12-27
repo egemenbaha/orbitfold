@@ -3,3 +3,8 @@
 __pycache__/
 node_modules/
 *.log
+
+paper/*.aux
+paper/*.out
+paper/*.xdv
+paper/*.synctex.gz

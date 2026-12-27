@@ -1,0 +1,97 @@
+% Data coordinates come from plots.tex. Physical units below are TikZ axis scales.
+\tikzset{guide/.style={draw=gridgray,line width=.35pt},
+  midline/.style={draw=muted,line width=.55pt},
+  fitline/.style={draw=ochre,line width=1.15pt,line join=round},
+  spectrumline/.style={draw=blueink,line width=.62pt,line join=round},
+  tick/.style={font=\sffamily\footnotesize,text=muted,inner sep=2pt},
+  axislabel/.style={font=\sffamily\small,text=ink},
+  peak/.style={font=\sffamily\small\bfseries,text=ochre,inner sep=1pt}}
+\newcommand{\obsA}[3]{%
+  \draw[blueink,line width=.78pt] (#1,{#2-#3}) -- (#1,{#2+#3});
+  \filldraw[fill=blueink,draw=white,line width=.32pt] (#1,#2) circle[radius=2.1pt];}
+\newcommand{\obsH}[3]{%
+  \draw[teal,line width=.8pt] (#1,{#2-#3}) -- (#1,{#2+#3});
+  \draw[teal,fill=white,line width=.95pt] (#1,#2) ++(0,2.7pt)
+     -- ++(2.7pt,-2.7pt) -- ++(-2.7pt,-2.7pt) -- ++(-2.7pt,2.7pt) -- cycle;}
+\newcommand{\legend}{%
+  {\footnotesize\sffamily
+   \tikz[baseline=-.5ex]\fill[blueink] (0,0) circle[radius=2.1pt];\enspace APF
+   \qquad\tikz[baseline=-.5ex]\draw[teal,line width=.95pt] (0,2.7pt) -- (2.7pt,0) -- (0,-2.7pt) -- (-2.7pt,0) -- cycle;\enspace HIRES
+   \qquad\tikz[baseline=-.5ex]\draw[fitline](0,0)--(15pt,0);\enspace Model fitted to APF}}
+\newcommand{\DopplerDiagram}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \y/\shiftx/\col/\name in {
+    2.45/-.42/blueink/{Approaching},
+    1.53/0/muted/{At rest},
+    .61/.42/ochre/{Receding}}{
+    \node[anchor=east,axislabel,text=\col] at (3.15,\y) {\name};
+    \fill[gridgray!60] (3.4,\y-.27) rectangle (14.2,\y+.27);
+    \foreach \x/\lw in {5.4/1.6,6.1/3,8.8/3.5,11.3/1.25,12.6/2.5}{
+      \draw[\col,line width=\lw pt] ({\x+\shiftx},\y-.27)--({\x+\shiftx},\y+.27);
+    }
+  }
+  \draw[muted,densely dashed] (8.8,.21)--(8.8,2.95);
+  \draw[->,muted] (3.4,0)--(14.25,0);
+  \node[axislabel,below] at (8.8,-.05) {Increasing wavelength \(\lambda\)};
+\end{tikzpicture}\end{center}}
+\newcommand{\TimePlot}{%
+\begin{center}
+\begin{tikzpicture}[x=.0146cm,y=.029cm]
+  \foreach \t in {0,150,300,450,600,750,900}{
+    \draw[guide](\t,-70)--(\t,70);
+    \node[tick,below] at (\t,-70) {\t};}
+  \foreach \v in {-60,-30,0,30,60}{
+    \draw[guide](0,\v)--(900,\v);
+    \node[tick,left] at (0,\v) {\(\v\)};}
+  \draw[midline](0,0)--(900,0);
+  \node[axislabel,rotate=90] at (-101,0) {Relative velocity (m/s)};
+  \node[axislabel] at (450,-96) {Days since the first APF visit};
+  \APFtime
+\end{tikzpicture}\end{center}}
+\newcommand{\PowerPlot}{%
+\begin{center}
+\begin{tikzpicture}[x=6.58cm,y=3.9cm]
+  \foreach \x in {0,0.25,0.5,0.75,1,1.25,1.5,1.75,2}{
+    \draw[guide](\x,0)--(\x,1);
+    \node[tick,below] at (\x,0) {\x};}
+  \foreach \p in {0,0.25,0.5,0.75,1}{
+    \draw[guide](0,\p)--(2,\p);\node[tick,left] at (0,\p) {\p};}
+  \node[axislabel,rotate=90] at (-.197,.5) {Power \(z\)};
+  \node[axislabel] at (1,-.20) {Frequency (cycles per day)};
+  \Spectrum
+  \fill[ochre] \BestPeak circle[radius=2.4pt] node[peak,above=4pt]{\(4.23056\)\,d};
+  \fill[ochre] \RivalPeak circle[radius=2.4pt] node[peak,above=4pt]{\(0.80689\)\,d};
+\end{tikzpicture}\end{center}}
+\newcommand{\FoldAxes}[2]{%
+  \foreach \x in {0,0.25,0.5,0.75,1}{
+    \draw[guide](\x,-80)--(\x,80);
+    \node[tick,below] at (\x,-80) {\x};}
+  \foreach \v in {-60,-30,0,30,60}{
+    \draw[guide](0,\v)--(1,\v);\node[tick,left] at (0,\v) {\(\v\)};}
+  \draw[midline](0,0)--(1,0);
+  \node[axislabel] at (.5,-112) {Phase \(\phi\)};
+  \node[axislabel,font=\small\sffamily\bfseries] at (.5,97) {#1};
+  #2}
+\newcommand{\FoldPlot}{%
+\begin{center}
+\begin{tikzpicture}[x=6.02cm,y=.023cm]
+  \node[axislabel,rotate=90] at (-.226,0) {Centered RV (m/s)};
+  \FoldAxes{\(4.23056\)\,d}{\FitFold}
+  \begin{scope}[xshift=7.51cm]
+    \FoldAxes{\(0.80689\)\,d}{\RivalFold}
+  \end{scope}
+\end{tikzpicture}\par\legend
+\end{center}}
+\newcommand{\ResidualPlot}{%
+\begin{center}
+\begin{tikzpicture}[x=.0071cm,y=.162cm]
+  \foreach \t in {0,300,600,900,1200,1500,1800}{
+    \draw[guide](\t,-11)--(\t,11);\node[tick,below] at (\t,-11) {\t};}
+  \foreach \v in {-10,-5,0,5,10}{
+    \draw[guide](0,\v)--(1850,\v);\node[tick,left] at (0,\v) {\(\v\)};}
+  \draw[midline](0,0)--(1850,0);
+  \node[axislabel,rotate=90] at (-181,0) {Residual (m/s)};
+  \node[axislabel] at (925,-16) {Days since the first HIRES visit};
+  \Residuals
+\end{tikzpicture}\end{center}}

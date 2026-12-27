@@ -4,6 +4,8 @@
 
 [**Open the interactive lab →**](https://egemenbaha.github.io/orbitfold/) · [Observations](data/) · [Numerical verification](verification/check.py) · [Test runs](https://github.com/egemenbaha/orbitfold/actions/workflows/verify.yml)
 
+**New to radial velocity?** Read [*One star, two telescopes, two periods* (PDF, 8 pages)](https://egemenbaha.github.io/orbitfold/paper/OrbitFold.pdf) · [LaTeX source and build instructions](paper/). Work through one observation by hand on page 3, then compare the two candidate periods on page 5.
+
 ![Two phase folds of 51 Pegasi. The 4.23056-day signal predicts the Keck velocities far better than the 0.80689-day alternative.](docs/comparison.svg)
 
 Both candidates remove more than 90% of the weighted squared error on the APF data. The 4.23-day signal also tracks the HIRES observations closely. The orange curve was fitted exclusively to the white points. The blue diamonds get their own velocity offset, with the period, phase and amplitude fixed. Try **rank 2** in the lab, then switch to **Residuals**.
@@ -61,7 +63,8 @@ python3.13 -m venv .venv
 .venv/bin/python verification/check.py
 node verification/embed.js
 node verification/figure.js
-git diff --exit-code -- data/demo.js docs/comparison.svg
+node verification/paper-data.js
+git diff --exit-code -- data/demo.js docs/comparison.svg paper/plots.tex
 ```
 
 The [engine](engine.js) is shared by the browser and CLI. [Tests](test/) cover uneven sampling, known analytic solutions, singular cadences, error weighting, numerical limits and a deliberately misleading second dataset.

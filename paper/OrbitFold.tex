@@ -1,0 +1,222 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newcommand{\PaperTitle}{One star, two telescopes, two periods}
+\input{layout.tex}
+\begin{document}
+\mytitle{Measuring the orbital period of 51 Pegasi b from starlight}
+
+\textbf{Abstract.} How much can fourteen observations of a star tell us about the planet orbiting it? Two candidate periods each reduce the weighted squared error in the radial velocity of 51 Pegasi by more than \(90\%\) relative to a constant velocity. We test both candidates on thirteen measurements from a second telescope. The 4.23056-day model gives a root mean square (RMS) error of \(3.98\ \ms\), while the 0.80689-day candidate gives \(37.09\ \ms\). Starting with a single spectral line, we show how to measure a period, explain why the shorter one looks plausible and work out what a second instrument can tell us.
+
+\section{How can we see a star move?}
+
+A planet pulls on its host star. Both bodies orbit their common center of mass. Even if a telescope cannot resolve their separate paths, it can pick up the component of the star’s motion along our line of sight. Astronomers call this quantity \textbf{radial velocity}. Here the star is 51 Pegasi and its known planet is 51 Pegasi b [1].
+
+Spread the light of a star into a spectrum and you will see dark lines at wavelengths absorbed by atoms in its atmosphere. As the star moves, these lines shift together [2].
+
+\DopplerDiagram
+\figcap{1}{The Doppler shift. The dashed line marks the rest wavelength of one absorption line. Motion toward us shifts the lines to shorter wavelengths. Motion away shifts them to longer wavelengths. The schematic exaggerates the shifts over a narrow wavelength range.}
+
+\subhead{How small is the effect?}
+Let \(\lambda_0\) be the wavelength of a line at rest and \(\lambda\) its observed wavelength. For speeds much smaller than the speed of light \(c\), the radial velocity is approximately
+\begin{equation}
+  v_r \simeq c\,\frac{\lambda-\lambda_0}{\lambda_0}.
+\end{equation}
+Use \(c\simeq3.00\times10^8\ \ms\). For a line at \(500\) nm and a star receding at \(55\ \ms\), the shift is just \(500\times55/(3.00\times10^8)\simeq0.000092\) nm. A clue to the planet’s orbit lies in how regularly that tiny shift repeats. OrbitFold starts with the published velocities, so we can investigate this repetition without having to process a raw spectrum.
+
+\checknote{Try it}{\href{\laburl}{Open OrbitFold} and leave \textit{Lick · APF} selected. Look at the first two periods in the table. Which would you choose, and what observation could change your mind?}
+
+\nextpage{Fourteen measurements, one curve}
+
+The Automated Planet Finder (APF) at Lick Observatory and the HIRES spectrograph on Keck I observed the same star at different times. We separate the 27 new relative velocities reported by Morgan et al. [1] by instrument. We first fit a model to APF alone, then check it on HIRES.
+
+\subhead{Reading the three columns of a data file}
+\compacttable{\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Visit & \texttt{time} (BJD) & \texttt{rv} (m/s) & \texttt{sigma} (m/s)\\
+\midrule
+APF 1 & 2459966.60283 & \( -51.91\) & 3.10\\
+APF 2 & 2459968.59859 & \(+54.66\) & 4.32\\
+APF 3 & 2459971.59723 & \(-10.33\) & 3.96\\
+\bottomrule
+\end{tabular*}}
+
+\textbf{BJD} is the barycentric Julian date, a time in days referenced to the center of mass of the Solar System. Subtract two dates to get the elapsed time. \textbf{RV} is the radial velocity relative to the instrument’s own zero point. The reported standard uncertainty is \(\sigma\). A negative value in the first row puts the velocity below that reference. It tells us little about the absolute motion of the whole system.
+
+\TimePlot
+\figcap{2}{The full APF series. Each point is one measurement. Vertical bars show the reported \(\pm1\sigma\) uncertainties. Some visits nearly coincide at this scale. The gaps show when the telescope took no measurements in this series.}
+
+\subhead{Why are two observations insufficient?}
+The first two visits were \(1.99576\) days apart. The measured velocity rose by \(106.57\ \ms\). If the two measurements landed exactly at consecutive minimum and maximum velocities, doubling the elapsed time would give a period of about \(3.99\) days.
+
+But entire extra cycles might fit between the visits. We also have no guarantee that we caught either extreme. We need a curve that explains all fourteen measurements at once.
+
+\checknote{Reading the axis}{The \(861.37\) days from the first APF visit to the last are the observation baseline. The orbital period can repeat many times within that baseline.}
+
+\nextpage{Testing a candidate period}
+
+For a circular orbit the velocity vector turns at a constant rate. Its projection onto the line of sight varies sinusoidally. Given a candidate period \(P\), the expected radial velocity of the star can therefore be written as
+\begin{equation}
+ \widehat v(t)=\gamma+K\cos\!\left(2\pi\frac{t-t_{\max}}{P}\right).
+\end{equation}
+
+\compacttable{\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Symbol & Meaning & Value from APF\\
+\midrule
+\(P\) & Time to complete one orbit & \(4.230561\) days\\
+\(K\) & Semi-amplitude, from midline to peak & \(55.113\ \ms\)\\
+\(\gamma\) & Instrument velocity offset & \(+1.470\ \ms\)\\
+\(t_{\max}\) & Time of a modeled velocity maximum & BJD \(2459968.584973\)\\
+\bottomrule
+\end{tabular*}}
+
+At \(t=t_{\max}\) the cosine equals 1, so the velocity reaches \(\gamma+K\). Half a period later the cosine equals \(-1\). The full change between these two extremes is \(2K\), about \(110.23\ \ms\). This is the range of the star’s projected velocity. The planet itself moves at a different speed.
+
+\subhead{Work through the first observation}
+The \textbf{phase} of an observation tells us where it falls in a cycle. We want the fraction of a turn since the most recent velocity maximum. First form \(u=(t-t_{\max})/P\). Then subtract the greatest integer less than or equal to \(u\). This rule works even when the observation precedes our chosen maximum.
+\begin{align*}
+ u_1 &=\frac{2459966.60283-2459968.584973}{4.230561}
+      \simeq -0.46853,\\
+ \phi_1 &=u_1-\lfloor u_1\rfloor=-0.46853-(-1)=0.53147,\\
+ \widehat v_1 &\simeq 1.470+55.113\cos(2\pi\cdot0.53147)
+             =-52.57\ \ms,\\
+ r_1 &=v_1-\widehat v_1\simeq -51.91-(-52.57)=+0.66\ \ms.
+\end{align*}
+
+The last quantity, \(r_1\), is the \textbf{residual}. The observation lies slightly above the predicted value. A phase close to \(0.5\) makes physical sense here. It places this observation near the bottom of the fitted curve.
+
+\subhead{How much should this error count?}
+Dividing a residual by its reported uncertainty gives a dimensionless number. The first APF measurement gives \(r_1/\sigma_1\simeq0.21\), so its squared contribution is about \(0.045\). For the same residual, halving the uncertainty quadruples the contribution. Next we apply that rule to all fourteen observations.
+
+\checknote{Your turn}{Set a calculator to radians. Use the second APF observation to find \(\phi_2\) and \(r_2\). You can check your answer on the last page.}
+
+\nextpage{Searching for a period}
+
+Frequency \(f\) counts cycles per day, so the period is \(P=1/f\) days. At each frequency OrbitFold adjusts \(\gamma\), \(K\) and the peak time to minimize a sum called chi-square, \(\chisq\). It counts the squared residuals from all \(N\) visits, each weighted by \(w_i=1/\sigma_i^2\). Page 7 shows how to find the best curve.
+\begin{equation}
+ \chisq(f)=\sum_{i=1}^{N}\left(\frac{v_i-\widehat v_i(f)}{\sigma_i}\right)^2,
+ \qquad z(f)=1-\frac{\chisq(f)}{\chisq_0}.
+\end{equation}
+
+To set a baseline, predict the same velocity at every visit. The APF weighted mean is \(9.581\ \ms\). This constant gives \(\chisq_0=1853.48\), while the best sinusoid gives \(\chisq=6.79\). The power \(z\simeq0.9963\) is the fraction of weighted squared error removed by the sinusoid [3]. A plot of power against frequency is called a \textbf{periodogram}.
+
+\PowerPlot
+\figcap{3}{Generalized Lomb--Scargle periodogram. We plot the largest sampled power in each small frequency interval. Orange dots mark refined peaks. The web app shows the same search on a logarithmic period axis.}
+
+\subhead{Why do two candidates look convincing?}
+Suppose you observe at the same time every day. At integer days \(n\), a signal completing one additional cycle per day takes precisely the same values as the original signal.
+\[
+ \cos\!\big(2\pi(f+1)n\big)=\cos(2\pi fn+2\pi n)=\cos(2\pi fn).
+\]
+This sampling effect is called \textit{aliasing} [4]. Real visits do not fall exactly one day apart. Even so, our two strongest frequencies differ by \(1.239321-0.236375\simeq1.002946\) cycles per day, consistent with a daily alias. This spacing is a clue. We can test it with observations taken on a different schedule.
+
+\checknote{Interpretation}{Power of \(0.9963\) does not give a \(99.63\%\) probability of a planet. We have not calculated how often a noise process might produce a peak this high across the search.}
+
+\nextpage{Checking a second telescope}
+
+Replace the calendar date of each measurement by its phase. This operation, called \textbf{phase folding}, stacks observations from many orbits into a single cycle. If we have chosen the right period, independent measurements at the same phase should give similar velocities after correcting for the two zero points.
+
+\FoldPlot
+\figcap{4}{The same 27 observations folded at two trial periods. Blue circles are APF observations used to fit the model. Teal diamonds are HIRES measurements used for the check. Each instrument’s fitted offset has been subtracted. Notice how far the diamonds fall from the orange curve on the right.}
+
+\subhead{What did we learn from the second instrument?}
+The spectrographs measure velocities relative to different references. Freeze the period, semi-amplitude and time of maximum found with APF. At each HIRES date compute \(q_j=K\cos(2\pi\phi_j)\). Fit one number to HIRES, the weighted mean of the differences between its measurements and the frozen signal.
+\begin{equation}
+ \gamma_{\rm H}=
+ \frac{\sum_j w_j(v_j-q_j)}{\sum_j w_j},\qquad
+ w_j=\frac{1}{\sigma_j^2},\qquad
+ \widehat v_j=\gamma_{\rm H}+q_j .
+\end{equation}
+
+The 4.23056-day candidate gives \(\gamma_{\rm H}=-7.391\ \ms\). For the first HIRES visit (BJD \(2459004.12133\)), use \(P=4.23056091\) days to keep rounding errors small over 228 cycles. We get \(\phi\simeq0.02464\) and \(q\simeq54.454\ \ms\). The prediction is \(47.06\ \ms\). The measured \(46.68\ \ms\) leaves a residual of \(-0.38\ \ms\).
+
+\subhead{What does this check establish?}
+All thirteen HIRES observations contribute to their own offset, but APF alone determines the ranking. The experiment tests whether the same period and waveform carry over to a second instrument. Some HIRES visits predate the APF series. This comparison therefore cannot establish how well we can forecast future observations.
+
+\checknote{Try it}{Select the second row in \textit{Period candidates}. Turn \textit{HIRES · check} off and back on. Which points make the 0.81-day interpretation hard to defend?}
+
+\nextpage{How much smaller is the error?}
+
+Positive and negative residuals can cancel. Square each residual, take the mean, then take the square root to return to velocity units. This is the \textbf{root mean square error}. The fit gives more weight to precise measurements. For this summary, each of the \(N\) visits counts equally. For example, residuals of \(+3\) and \(-3\ \ms\) have mean zero but RMS \(\sqrt{(9+9)/2}=3\ \ms\).
+\begin{equation}
+ \rms=\sqrt{\frac{1}{N}\sum_{i=1}^{N}r_i^2}.
+\end{equation}
+
+\compacttable{\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Model & APF power \(z\) & APF RMS (m/s) & HIRES RMS (m/s)\\
+\midrule
+One constant per instrument & 0 & 38.358 & 38.912\\
+0.80689 days & 0.9083 & 12.209 & 37.090\\
+4.23056 days & 0.9963 & 2.405 & \textbf{3.978}\\
+\bottomrule
+\end{tabular*}}
+
+The 4.23-day model reduces HIRES RMS by \(100(1-3.978/38.912)\simeq89.8\%\) relative to a weighted constant fitted on the same instrument. The shorter period reduces it by just \(4.7\%\).
+
+\ResidualPlot
+\figcap{5}{Residuals for the 4.23056-day model. Blue circles show APF and teal diamonds show HIRES. Points above zero are observations higher than the prediction. Several HIRES residuals are large compared with their reported uncertainties.}
+
+\subhead{What if we swap the instruments?}
+Fitting HIRES alone yields \(4.230850\) days. This model gives an RMS of \(2.807\ \ms\) on APF. Yet the reduced chi-square of the HIRES fit is \(\chisq/(13-4)=69.14/9\simeq7.68\). The four fitted parameters (\(P,K,t_{\max},\gamma\)) leave nine degrees of freedom. If the model is adequate and the errors are independent with the stated uncertainties, we expect a value near one. The observed value suggests extra scatter. Stellar variability, instrumental effects and departures from a single circular orbit deserve investigation.
+
+\checknote{Literature check}{Morgan et al. [1] report \(4.2307916\) days in an analysis including 891 velocities. The difference of about 20 seconds from our APF fit does not measure our uncertainty. The larger study includes these same 27 observations.}
+
+\nextpage{Mathematical appendix / Fitting the curve}
+
+At a fixed period we can avoid a separate search for the time of maximum. The cosine difference identity lets us express the signal with two coefficients. Let \(t_0\) be the earliest observation time.
+\begin{align}
+ \theta_i &=2\pi f(t_i-t_0), \qquad c_i=\cos\theta_i,\quad s_i=\sin\theta_i, \nonumber\\
+ \widehat v_i&=\gamma+a c_i+b s_i .
+\end{align}
+The earlier \(K\) and \(t_{\max}\) are now encoded in \(a,b\). We must allow the constant to change with each trial frequency. When the observed phases are uneven, the mean of the sampled velocities may differ from the midline of the fitted curve.
+
+\subhead{Reducing three unknowns to two}
+For any series \(x\) define the weighted mean, the centered values and a weighted sum of products.
+\[
+ \bar x=\frac{\sum_i w_i x_i}{\sum_i w_i},\quad
+ \widetilde x_i=x_i-\bar x,\quad
+ S_{xy}=\sum_i w_i\widetilde x_i\widetilde y_i.
+\]
+Setting the derivative of \(\chisq\) with respect to \(\gamma\) to zero gives \(\gamma=\bar v-a\bar c-b\bar s\). Substitute this expression back into the model. Setting the derivatives with respect to \(a\) and \(b\) to zero now gives two linear equations.
+\begin{equation}
+ \begin{pmatrix}S_{cc}&S_{cs}\\S_{cs}&S_{ss}\end{pmatrix}
+ \begin{pmatrix}a\\b\end{pmatrix}=
+ \begin{pmatrix}S_{cv}\\S_{sv}\end{pmatrix}.
+\end{equation}
+At the best APF period, with velocities in m/s, the numerical system is approximately
+\[
+ \begin{pmatrix}0.72812&0.29340\\0.29340&0.54391\end{pmatrix}
+ \begin{pmatrix}a\\b\end{pmatrix}=
+ \begin{pmatrix}-36.17011\\-9.96614\end{pmatrix}.
+\]
+It yields \(a\simeq-54.039\), \(b\simeq10.827\) and \(\gamma\simeq1.470\). Recover the semi-amplitude as \(K=\sqrt{a^2+b^2}\) and the peak time as \(t_{\max}=t_0+P\,\operatorname{atan2}(b,a)/(2\pi)\). Here \(\operatorname{atan2}(b,a)\) gives the angle in radians from the positive horizontal axis to the point \((a,b)\). Add a period if needed to place the maximum in the first cycle.
+
+\subhead{How fine is the search?}
+For the APF baseline \(T=861.36789\) days we scan 13,554 equally spaced frequencies covering periods from 0.5 to 30 days. The spacing is at most \(1/(8T)\). The engine refines up to 32 strong local peaks by golden-section search and displays at most five candidates separated by at least \(1/T\) in frequency. It skips singular or ill-conditioned designs.
+
+\checknote{Independent calculation}{\texttt{verification/check.py} solves the full three-column problem using NumPy. A separate 50,001-point grid and SciPy refinement check the results for both instruments.}
+
+\nextpage{Repeat the experiment}
+
+\subhead{Three short exercises in the browser}
+\sol{1. Change the period.}{\href{\laburl}{Open OrbitFold}. Use the default APF data and compare ranks 1 and 2. If you could see only APF power, why would you take the shorter period seriously?}
+\sol{2. Narrow the search.}{Set \textit{Period range} to 1 through 2 days and press \textit{Run search}. Record the strongest peak. Restore the range to 0.5 through 30 days and press \textit{Run search} again.}
+\sol{3. Trace one observation.}{Select the top candidate and download the table with \textit{Export fit}. Compare your work on the second APF visit from page 3 with the \texttt{phase}, \texttt{prediction} and \texttt{residual} columns.}
+
+\subhead{Answers}
+\sol{1.}{The runner-up explains about \(90.8\%\) of the weighted squared error relative to a constant on APF. Its RMS error on HIRES, however, is almost as high as that of a constant. A different observing schedule separates the two candidates.}
+\sol{2.}{The search should return about \(1.30379\) days. This is the strongest candidate inside the chosen interval. A stronger peak may lie outside the interval you searched.}
+\sol{3.}{The time difference \(t_2-t_{\max}\simeq0.013617\) days gives \(\phi_2\simeq0.003219\). The prediction is \(+56.57\ \ms\), so the residual is \(54.66-56.57=-1.91\ \ms\).}
+
+\subhead{At the command line}
+\href{\repourl/archive/refs/heads/main.zip}{Download and unzip the repository}. With Node.js 22 or newer, run the following commands in the project directory. The first fits APF and the second fits HIRES. The third exports predictions and residuals for the highest ranked APF candidate.
+\begin{verbatim}
+node cli.js --demo apf
+node cli.js --demo hires
+node cli.js --csv > residuals.csv
+\end{verbatim}
+
+\subhead{References and data credit}
+\referencesblock
+\end{document}
