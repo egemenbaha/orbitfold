@@ -1,5 +1,8 @@
 # OrbitFold
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/egemenbaha/orbitfold/blob/main/colab/02_OrbitFold.ipynb)  
+Fit the two candidate periods and test them against the second telescope. [Notebook and validation](colab/)
+
 **Can one telescope predict what another sees?** OrbitFold takes 14 radial velocities of 51 Pegasi from Lick Observatory, searches for an orbital period, then checks the result against 13 measurements from Keck.
 
 [**Open the interactive lab →**](https://egemenbaha.github.io/orbitfold/) · [Observations](data/) · [Numerical verification](verification/check.py) · [Test runs](https://github.com/egemenbaha/orbitfold/actions/workflows/verify.yml)

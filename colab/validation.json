@@ -1,0 +1,185 @@
+{
+  "project": "OrbitFold",
+  "notebook": "02_OrbitFold.ipynb",
+  "notebook_sha256": "bfd6285ee1112206a357809b419bd77858fcde565f41551ff136d68c91d58f12",
+  "isolated_local_run": {
+    "environment": {
+      "python": "3.14.6",
+      "machine": "arm64",
+      "runtime": "local",
+      "started_utc": "2026-12-28T17:06:56.765214+00:00",
+      "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.18.0",
+        "matplotlib": "3.11.0"
+      }
+    },
+    "projects": {
+      "OrbitFold": {
+        "checks": "PASS",
+        "elapsed_s": 0.88606,
+        "source_sha256_at_build": "96d1875bb3fbe732c9ab0938138c8c5f78ac3b8c091c094ff72e3c9316821d30",
+        "metrics": {
+          "project": "OrbitFold",
+          "revision": "8e5c594a0849206a7475746e01d9825938c93edb",
+          "inputs_sha256": {
+            "APF": "7a91220579bc5709c79c7045c150b1bc192362651044936047b0fcc13b40faf2",
+            "HIRES": "4703b199579fd5f60ca94e5ab49af1e83271bf7075c822fce8cf23b5f7119e61"
+          },
+          "searches_s": 0.070751166989794,
+          "comparisons": {
+            "APF → HIRES": {
+              "period_d": 4.230560909851126,
+              "K_ms": 55.11280267804279,
+              "power": 0.996335346812293,
+              "train_rms_ms": 2.4046011856233847,
+              "chi2": 6.792373499248247,
+              "gamma_ms": 1.4697321776813246,
+              "a": -27.86766555250479,
+              "b": -47.54802031297011,
+              "t0_d": 2460134.9914349997,
+              "test_offset_ms": -7.3912574956234955,
+              "test_rms_ms": 3.9782838857198475,
+              "null_rms_ms": 38.911548795638986
+            },
+            "APF #2 → HIRES": {
+              "period_d": 0.806893364248788,
+              "K_ms": 49.34776426743249,
+              "power": 0.908334374986002,
+              "train_rms_ms": 12.209351025526534,
+              "chi2": 169.90070553625344,
+              "gamma_ms": -0.7048284988599017,
+              "a": -11.428153441991775,
+              "b": -48.00624070993664,
+              "t0_d": 2460134.9914349997,
+              "test_offset_ms": -1.1015513648071353,
+              "test_rms_ms": 37.08995954073684,
+              "null_rms_ms": 38.911548795638986
+            },
+            "HIRES → APF": {
+              "period_d": 4.23085012958358,
+              "K_ms": 56.015177586816684,
+              "power": 0.9948640025575136,
+              "train_rms_ms": 2.839577737077175,
+              "chi2": 69.1429360287937,
+              "gamma_ms": -6.993148812295199,
+              "a": 31.19796018083342,
+              "b": 46.522977125692876,
+              "t0_d": 2459417.91345,
+              "test_offset_ms": 1.0717578755965131,
+              "test_rms_ms": 2.8065023962726463,
+              "null_rms_ms": 38.35773113290993
+            }
+          },
+          "max_power_error": 4.0245584642661925e-16,
+          "grid_shift_d": 9.179057514074884e-11,
+          "synthetic_period_d": 3.7200000000000104,
+          "hires_reduced_chi2": 7.682548447643744,
+          "validated": true
+        }
+      }
+    }
+  },
+  "previous_colab_run": {
+    "environment": {
+      "python": "3.13.18",
+      "machine": "x86_64",
+      "runtime": "Colab",
+      "started_utc": "2026-12-28T17:00:15.371659+00:00",
+      "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "matplotlib": "3.10.0"
+      }
+    },
+    "projects": {
+      "OrbitFold": {
+        "checks": "PASS",
+        "elapsed_s": 1.81751,
+        "source_sha256_at_build": "96d1875bb3fbe732c9ab0938138c8c5f78ac3b8c091c094ff72e3c9316821d30",
+        "metrics": {
+          "project": "OrbitFold",
+          "revision": "8e5c594a0849206a7475746e01d9825938c93edb",
+          "inputs_sha256": {
+            "APF": "7a91220579bc5709c79c7045c150b1bc192362651044936047b0fcc13b40faf2",
+            "HIRES": "4703b199579fd5f60ca94e5ab49af1e83271bf7075c822fce8cf23b5f7119e61"
+          },
+          "searches_s": 0.5795926519999739,
+          "comparisons": {
+            "APF → HIRES": {
+              "period_d": 4.230560909868747,
+              "K_ms": 55.11280266780962,
+              "power": 0.9963353468122922,
+              "train_rms_ms": 2.4046011841833193,
+              "chi2": 6.792373499249667,
+              "gamma_ms": 1.469732146165002,
+              "a": -27.86766560687188,
+              "b": -47.548020269244574,
+              "t0_d": 2460134.9914349997,
+              "test_offset_ms": -7.391257432936468,
+              "test_rms_ms": 3.9782837301067935,
+              "null_rms_ms": 38.911548795638986
+            },
+            "APF #2 → HIRES": {
+              "period_d": 0.8068933642528058,
+              "K_ms": 49.347764276312134,
+              "power": 0.9083343749860049,
+              "train_rms_ms": 12.209351051856107,
+              "chi2": 169.90070553624824,
+              "gamma_ms": -0.7048286392484485,
+              "a": -11.428153820829905,
+              "b": -48.006240628879894,
+              "t0_d": 2460134.9914349997,
+              "test_offset_ms": -1.101551890597936,
+              "test_rms_ms": 37.08995891956772,
+              "null_rms_ms": 38.911548795638986
+            },
+            "HIRES → APF": {
+              "period_d": 4.230850129733385,
+              "K_ms": 56.01517770365472,
+              "power": 0.9948640025575137,
+              "train_rms_ms": 2.8395777301142937,
+              "chi2": 69.1429360287919,
+              "gamma_ms": -6.9931489031470075,
+              "a": 31.197960012721445,
+              "b": 46.522977379104304,
+              "t0_d": 2459417.91345,
+              "test_offset_ms": 1.0717580066204007,
+              "test_rms_ms": 2.8065033337413112,
+              "null_rms_ms": 38.35773113290993
+            }
+          },
+          "max_power_error": 3.3306690738754696e-16,
+          "grid_shift_d": 4.6346038118372235e-11,
+          "synthetic_period_d": 3.7200000000000104,
+          "hires_reduced_chi2": 7.682548447643544,
+          "validated": true
+        }
+      }
+    }
+  },
+  "provenance": "The Colab record is the project section of the 28 December 2026 combined CPU run. The local record is from a fresh isolated process.",
+  "same_build_id": true,
+  "cross_runtime_checks": [
+    {
+      "field": "comparisons/APF → HIRES/period_d",
+      "max_absolute_difference": 1.7621459846850485e-11,
+      "absolute_tolerance": 1e-08
+    },
+    {
+      "field": "comparisons/APF → HIRES/test_rms_ms",
+      "max_absolute_difference": 1.5561305399813818e-07,
+      "absolute_tolerance": 0.0001
+    },
+    {
+      "field": "comparisons/APF #2 → HIRES/test_rms_ms",
+      "max_absolute_difference": 6.211691214730308e-07,
+      "absolute_tolerance": 0.0001
+    },
+    {
+      "field": "comparisons/HIRES → APF/period_d",
+      "max_absolute_difference": 1.4980550133714132e-10,
+      "absolute_tolerance": 1e-08
+    }
+  ]
+}
